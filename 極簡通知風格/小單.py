@@ -5,7 +5,7 @@ slip='''<section><div class=card>
 <div class=info><p><span>班級</span>七年一班</p><p><span>科目</span>國文</p><p><span>節次</span><em>第 3 節</em></p><p><span>時間</span>10:10–10:55</p></div>
 <div class=swap><div class=old><small>原任課</small><b>王○○<i></i></b></div><div class=arrow>→</div><div class=new><small>代課</small><b>陳○○</b></div></div>
 <div class=note>事由：公假</div>
-<footer><span>簽收：<u></u></span><span>教務處教學組</span></footer>
+<footer><span>教務處教學組</span></footer>
 </div></section>'''
 css='''@page{size:A4;margin:0}*{margin:0;padding:0;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{width:210mm;height:296.5mm;display:grid;grid-template:1fr 1fr/1fr 1fr;font-family:"Noto Sans CJK TC","WenQuanYi Zen Hei","Microsoft JhengHei",sans-serif;color:#2f2c29;background:#fff}
@@ -23,7 +23,7 @@ h1{font-size:21pt;margin-top:4mm}.sub{font-size:12pt;margin-bottom:3mm}
 .info{border:1px solid #c9c2b8;border-left:1.5mm solid #8397a4;border-radius:2mm;padding:3mm 4mm;font-size:13pt;line-height:1.65}
 .info span{display:inline-block;width:14mm;color:#55504a}em{font-style:normal;color:#8a4033;font-weight:700}
 .note{margin-top:3mm;font-size:12pt;line-height:1.7}
-footer{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:11pt}
+footer{margin-top:auto;display:flex;justify-content:flex-end;font-size:11pt}
 u{display:inline-block;width:28mm;border-bottom:1px solid #2f2c29;text-decoration:none}'''
 open('小單版.html','w',encoding='utf-8').write(f'<!DOCTYPE html><meta charset=utf-8><title>調代課小單</title><style>{css}</style>'+slip*4)
 
@@ -44,5 +44,10 @@ window.seek=t=>{
  show($('.note'),(t-6.4)/0.4);show($('footer'),(t-6.7)/0.4)
 }
 </script>"""
-one='body{width:105mm;height:148mm;grid-template:1fr/1fr;background:#e4dfd8}section{border:0!important;padding:6mm}.card{background:#fff}.swap b{display:inline-block}'
+one='''body{width:105mm;height:148mm;grid-template:1fr/1fr;background:#d8d3cc}section{border:0!important;padding:6mm}
+.card{border:0;background:linear-gradient(145deg,#e8e3dc,#dcd6ce);box-shadow:-8px -8px 18px #f6f3ee,10px 11px 22px #aea69b}
+.tag{background:#a7b3a0;box-shadow:-3px -3px 7px #f6f3ee,4px 4px 9px #b4ada2}
+.info,.swap .old{border:0;background:#ddd7cf;box-shadow:inset 3px 3px 7px #bdb6ac,inset -3px -3px 7px #f6f3ee;border-radius:4mm}
+.info{border-left:1.5mm solid #8397a4}.swap b{display:inline-block}
+.swap .new{border:0;background:#d9c1b9;border-radius:4mm;box-shadow:-3px -3px 7px #f6f3ee,4px 5px 10px #aea69b}'''
 open('調代課動畫.html','w',encoding='utf-8').write(f'<!DOCTYPE html><meta charset=utf-8><title>調代課通知</title><style>{css}{one}</style>'+slip+js)
