@@ -1,0 +1,47 @@
+<!DOCTYPE html><meta charset=utf-8><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;background:#d8d3cc;color:#2f2c29;font-family:"Noto Sans CJK TC","WenQuanYi Zen Hei",sans-serif;padding:44px;overflow:hidden}
+.card{height:100%;border-radius:56px;background:linear-gradient(145deg,#e8e3dc,#dcd6ce);box-shadow:-18px -18px 40px #f6f3ee,22px 24px 50px #aea69b;padding:44px 48px;display:flex;flex-direction:column}
+.up{box-shadow:-7px -7px 15px #f6f3ee,9px 10px 20px #b4ada2}
+.in{box-shadow:inset 7px 7px 15px #bdb6ac,inset -7px -7px 15px #f6f3ee;background:#ddd7cf;border-radius:32px}
+header{display:flex;justify-content:space-between;align-items:center}
+.tag{background:#a7b3a0;border-radius:50px;padding:12px 36px;font-size:36px;font-weight:700}
+.nm{font-size:48px}.sum{font-size:32px;margin:22px 0 18px;color:#55504a}
+.strip{position:relative;display:grid;grid-template-columns:repeat(11,1fr);height:104px;align-items:center;text-align:center;flex:none;border-radius:28px}
+.strip div{position:relative;font-size:24px;line-height:1.35}.strip b{display:block;font-size:30px}
+#sel{position:absolute;top:8px;left:0;height:88px;background:#d9c1b9;border-radius:22px}
+#page{flex:1;display:flex;flex-direction:column;min-height:0}
+.date{display:flex;align-items:baseline;gap:26px;margin:22px 0 14px}.date b{font-size:120px;font-weight:400;line-height:1.1}.date span{font-size:46px}
+.it{display:flex;align-items:center;gap:26px;padding:0 30px;height:124px;margin-bottom:16px;border-radius:30px;flex:none}
+.it.on{background:#d9c1b9}
+.pd{width:136px;flex:none;font-size:40px;font-weight:700}.pd small{display:block;font-size:26px;font-weight:400}
+.mn{flex:1;min-width:0}.mn b{font-size:40px;display:block;font-weight:700}.mn span{font-size:29px;display:block;white-space:nowrap;color:#4b4641}
+.st{flex:none;font-size:34px;font-weight:700;color:#5d6e7c}.on .st{color:#8a4033}
+.r{display:flex;align-items:center;gap:30px;height:74px;margin-bottom:8px;padding:0 36px;font-size:38px;border-radius:24px;background:#e4dfd8;flex:none}
+.r b{width:300px}.r em{font-style:normal;width:150px;color:#8a4033;font-weight:700}
+h2{font-size:56px;margin:20px 0 16px;color:#8a4033}
+footer{margin-top:auto;text-align:right;font-size:28px;color:#55504a}
+</style>
+<div class=card><header><span class="tag up">調代課通知</span><span class=nm></span></header>
+<div class=sum></div><div class="strip in"><i id=sel class=up></i></div><div id=page></div><footer>教務處教學組</footer></div>
+<script>
+const D=__DATA__,$=q=>document.querySelector(q),c=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-c(x),3)
+const all=D.days.flatMap(d=>d.items.map(i=>({...i,d:d.d,w:d.w}))),ons=all.filter(i=>i.on)
+$('.nm').textContent=D.name.replace('老師','')+' 老師'
+$('.sum').textContent=`${D.days[0].d} – ${D.days.at(-1).d}　要上課 ${ons.length} 堂・不用上 ${all.length-ons.length} 堂`
+D.days.forEach(d=>$('.strip').insertAdjacentHTML('beforeend',`<div><b>${d.d.split('/')[1]}</b>${d.d.split('/')[0]}月</div>`))
+const INTRO=2,OUT=7,len=D.days.map(d=>1.8+0.55*d.items.length),start=[];let acc=INTRO;len.forEach(l=>{start.push(acc);acc+=l})
+window.END=acc+OUT
+let cur=null
+function page(k){if(k===cur)return;cur=k
+ $('#page').innerHTML=k<0?`<h2>別忘了，要上課 ${ons.length} 堂</h2>`+ons.map(i=>`<div class="r up"><b>${i.d}（${i.w}）</b><em>第${i.p}節</em><span>${i.cls}</span></div>`).join(''):
+ `<div class=date><b>${D.days[k].d}</b><span>星期${D.days[k].w}</span></div>`+D.days[k].items.map(i=>`<div class="it ${i.on?'on up':'in'}"><div class=pd>第${i.p}節<small>${i.time}</small></div><div class=mn><b>${i.cls}</b><span>${i.note}</span></div><div class=st>${i.on?'要上課':'不用上'}</div></div>`).join('')}
+window.seek=t=>{
+ let k=0;while(k<D.days.length-1&&t>=start[k+1])k++
+ const end=t>=acc;page(end?-1:k)
+ const s=$('.strip'),w=(s.clientWidth-0)/11,pos=end?10:k===0?0:k-1+ease((t-start[k])/0.45)
+ $('#sel').style.cssText=`left:${pos*w+3}px;width:${w-6}px;opacity:${end?0:1}`
+ const t0=end?acc:Math.max(start[k],INTRO*0.4)
+ document.querySelectorAll('#page>*').forEach((e,j)=>{const p=ease((t-t0-j*(end?0.09:0.18))/0.4);e.style.opacity=p;e.style.transform=`translateX(${(1-p)*50}px)`})
+}
+</script>
