@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>蘭嶼環島過年地圖 1/30–2/10</title>
-<meta name="claude:search" content="蘭嶼出發的台灣環島過年行程地圖。點日期看當天景點與路線，可開 Google 地圖、新增、重排和複製行程。立體積木小島風格。">
+<title>蘭嶼花蓮過年地圖 1/30–2/10</title>
+<meta name="claude:search" content="蘭嶼出發、花蓮過年、經台東回蘭嶼的行程地圖。點日期看當天景點與路線，可開 Google 地圖、新增、重排和複製行程。立體積木小島風格。">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#f6efe8;color:#14242c}
@@ -50,7 +50,7 @@ textarea{height:180px;font-size:13px}
 <body>
 <main>
   <section class="card">
-    <div class="head"><h1>蘭嶼環島過年地圖</h1><button id="allBtn">全區地圖</button></div>
+    <div class="head"><h1>蘭嶼花蓮過年地圖</h1><button id="allBtn">全區地圖</button></div>
     <svg id="map" role="img" aria-label="行程示意地圖"></svg>
     <p class="note">示意略圖，距離已縮短，導航以 Google 地圖為準</p>
   </section>
@@ -88,23 +88,23 @@ const REGIONS={ // 名稱、英文、全區地圖位置
 const S=(n,r,t,note,q)=>({n,r,t,note:note||'',q:q||n});
 const DATES=['1/30','1/31','2/1','2/2','2/3','2/4','2/5','2/6','2/7','2/8','2/9','2/10'];
 const WEEK='六日一二三四五六日一二三';
-const STAY=['花蓮','花蓮','宜蘭','台北','台北','台南','台南','台南','高雄','高雄','台東',''];
+const STAY=[...Array(8).fill('花蓮'),'台東','台東','台東',''];
 const LABEL={5:'',6:'除夕',7:'初一'};
 const BASE=[
  [S('蘭嶼航空站','ly','10:25','搭飛機到台東。冬天風浪大，可能停飛，要想好備案。'),S('台東車站','tt','下午','轉火車到花蓮，春節前後車票要早點訂。'),S('東大門夜市','hl','晚上','','花蓮東大門夜市')],
  [S('七星潭','hl','上午','礫石海灘，風大記得帶外套，不要下水。','花蓮七星潭'),S('鯉魚潭','hl','下午','','花蓮鯉魚潭')],
- [S('幾米公園','yl','下午','在宜蘭火車站旁。','宜蘭幾米公園'),S('羅東夜市','yl','晚上')],
- [S('礁溪溫泉','yl','上午','泡完搭車到台北。'),S('台北車站','tp','下午','抵達台北。')],
- [S('九份老街','tp','上午','假日人多，冬天常下雨。'),S('十分老街','tp','下午','','十分老街 平溪')],
- [S('赤崁樓','tn','下午','早上從台北搭高鐵南下。開放時間以官網為準。','台南赤崁樓'),S('神農街','tn','傍晚','','台南神農街')],
- [S('安平古堡','tn','上午','除夕營業時間先查。'),S('安平老街','tn','中午'),S('年夜飯','tn','晚上','要先訂位。','台南 年菜 餐廳')],
- [S('廟宇走春','tn','上午','','台南祀典武廟'),S('奇美博物館','tn','下午','春節是否開館，先查官網。','台南奇美博物館')],
- [S('駁二藝術特區','kh','上午','','高雄駁二藝術特區'),S('旗津','kh','下午','搭渡輪過去。','高雄旗津')],
- [S('佛光山','kh','整天','春節人潮多。','高雄佛光山')],
- [S('台東車站','tt','下午','從高雄搭火車到台東。'),S('鐵花村','tt','晚上','營業日先查。','台東鐵花村')],
+ [S('松園別館','hl','上午','','花蓮松園別館'),S('文化創意園區','hl','下午','','花蓮文化創意產業園區')],
+ [S('雲山水','hl','上午','','花蓮雲山水夢幻湖'),S('林田山','hl','下午','舊林業聚落。開放時間先查。','林田山林業文化園區')],
+ [S('瑞穗牧場','hl','上午'),S('瑞穗溫泉','hl','下午')],
+ [S('重慶市場','hl','上午','辦年貨。','花蓮重慶市場'),S('鐵道文化園區','hl','下午','','花蓮鐵道文化園區')],
+ [S('年夜飯','hl','晚上','要先訂位或先買好食材。','花蓮 年菜 餐廳')],
+ [S('勝安宮走春','hl','上午','','花蓮勝安宮'),S('太平洋公園','hl','下午','海邊散步。','花蓮南濱公園')],
+ [S('花蓮車站','hl','上午','初二車票很搶，開賣就要訂。'),S('台東車站','tt','下午','抵達台東。'),S('鐵花村','tt','晚上','營業日先查。','台東鐵花村')],
+ [S('台東森林公園','tt','上午','可以騎腳踏車。'),S('海濱公園','tt','下午','','台東海濱公園')],
+ [S('鹿野高台','tt','上午','','台東鹿野高台'),S('卑南遺址公園','tt','下午','春節是否開館先查。')],
  [S('台東航空站','tt','上午','搭飛機回蘭嶼，機票最優先訂。'),S('蘭嶼航空站','ly','抵達','回家。2/11 最好不要排重要的事。')]
 ];
-const KEY='trip-2027-v1', $=id=>document.getElementById(id);
+const KEY='trip-2027-v2', $=id=>document.getElementById(id);
 const clone=()=>JSON.parse(JSON.stringify(BASE));
 let days=clone();
 try{const d=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(d)&&d.length===12)days=d}catch(e){}
@@ -156,14 +156,15 @@ function draw(){
   if(all){
     const path=[];days.flat().forEach(s=>{if(path.at(-1)!==s.r)path.push(s.r)});
     const k=.62, c=id=>[REGIONS[id].at[0],REGIONS[id].at[1]+28];
-    const order=Object.keys(REGIONS).sort((a,b)=>REGIONS[a].at[1]-REGIONS[b].at[1]);
+    const order=Object.keys(REGIONS).filter(id=>path.includes(id)).sort((a,b)=>REGIONS[a].at[1]-REGIONS[b].at[1]);
     order.forEach(id=>{const[x,y]=REGIONS[id].at;out+=`<g transform="translate(${x} ${y}) scale(${k})">${island(id)}</g>`});
     out+=route(path.map(c));
     order.forEach(id=>{const[x,y]=REGIONS[id].at;
       const ds=days.map((d,i)=>d.some(s=>s.r===id)?DATES[i]:null).filter(Boolean);
       const sub=ds.length>2?ds[0]+'–'+ds.at(-1):ds.join('、');
       top+=`<g class="go" data-r="${id}" style="cursor:pointer">${plate(x-44,y+46,88,38)}${text(x,y+62,REGIONS[id].zh,15)}${text(x,y+78,sub||'—',12,'#5b6d76')}</g>`});
-    vb=[0,-45,500,760];
+    const xs=order.map(id=>REGIONS[id].at[0]), ys=order.map(id=>REGIONS[id].at[1]), x0=Math.min(...xs)-110, y0=Math.min(...ys)-75;
+    vb=order.length?[x0,y0,Math.max(...xs)+110-x0,Math.max(...ys)+95-y0]:[0,0,400,300];
   }else{
     const regs=[...new Set(spots.map(s=>s.r))];
     const W=400, H=regs.length<2?330:regs.length*250+55;
